@@ -57,7 +57,7 @@ export default async function UsersPage({ searchParams }: PageProps) {
           <option value="desc">Descending</option>
         </select>
         <Button type="submit">Apply</Button>
-        <Button variant="ghost" render={<Link href="/admin/users" />}>Reset</Button>
+        <Button variant="ghost" nativeButton={false} render={<Link href="/admin/users" />}>Reset</Button>
       </form>
       <UsersTable
         rows={rows.map((r) => ({ id: r.id, name: r.name, email: r.email, role: r.role_name, department: r.department_name, active: r.is_active, created: new Date(r.created_at).toISOString().slice(0, 10) }))}
@@ -67,8 +67,8 @@ export default async function UsersPage({ searchParams }: PageProps) {
       <div className="flex items-center justify-between text-sm">
         <span className="text-muted-foreground">Page {params.page} of {pages}</span>
         <div className="flex gap-2">
-          {params.page > 1 ? <Button variant="outline" render={<Link href={link(params.page - 1)} />}>Previous</Button> : null}
-          {params.page < pages ? <Button variant="outline" render={<Link href={link(params.page + 1)} />}>Next</Button> : null}
+          {params.page > 1 ? <Button variant="outline" nativeButton={false} render={<Link href={link(params.page - 1)} />}>Previous</Button> : null}
+          {params.page < pages ? <Button variant="outline" nativeButton={false} render={<Link href={link(params.page + 1)} />}>Next</Button> : null}
         </div>
       </div>
     </div>
