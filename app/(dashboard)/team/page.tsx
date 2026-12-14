@@ -1,7 +1,5 @@
-import { UsersRoles } from "@/components/team/users-roles"
-import { getUsersRolesData } from "@/lib/team"
+import { redirect } from "next/navigation"
 
-export default async function TeamPage() {
-  const data = await getUsersRolesData()
-  return <UsersRoles data={data} />
+export default function TeamPage() {
+  redirect("/admin/users")
 }
