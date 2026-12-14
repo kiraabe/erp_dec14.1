@@ -126,7 +126,7 @@ export const departments: readonly Department[] = [
     name: "Admin",
     icon: Settings,
     pages: [
-      { title: "Users & Roles", url: "/team", icon: Users, permission: "users.manage" },
+      { title: "Users", url: "/admin/users", icon: Users, permission: "users.manage" },
       { title: "Settings", url: "/settings", icon: Settings, permission: "settings.manage" },
     ],
   },

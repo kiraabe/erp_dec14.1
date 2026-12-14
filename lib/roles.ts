@@ -8,7 +8,7 @@ export type RoleDefinition = {
 // Used by /auth/setup/ for new companies. Existing companies get the new roles from db/migrations/0005_department_roles.sql.
 export const roleDefinitions: readonly RoleDefinition[] = [
   { name: "Owner", permissions: ["*"] },
-  { name: "Administrator", permissions: ["users.manage", "settings.manage"] },
+  { name: "Administrator", permissions: ["users.manage", "roles.manage", "settings.manage", "audit.view"] },
   {
     name: "Accountant",
     permissions: [
