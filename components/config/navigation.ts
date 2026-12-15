@@ -35,6 +35,8 @@ export type DepartmentPage = {
   url: string
   icon: LucideIcon
   permission: string
+  // Visible when the user holds any one of these (used by the department dashboard page).
+  anyOf?: readonly string[]
 }
 
 export type Department = {
@@ -56,7 +58,7 @@ export const calendarPage = {
   icon: CalendarDays,
 }
 
-export const departments: readonly Department[] = [
+const departmentDefinitions: readonly Department[] = [
   {
     name: "Inventory",
     moduleKey: "inventory",
@@ -131,3 +133,27 @@ export const departments: readonly Department[] = [
     ],
   },
 ]
+
+// Every department opens on its own dashboard, visible to anyone who can see one of its pages.
+const extraDashboardPermissions: Record<string, readonly string[]> = { Admin: ["audit.view"] }
+
+export const departments: readonly Department[] = departmentDefinitions.map((department) => {
+  const segment = department.pages[0].url.split("/")[1]
+  const anyOf = [
+    ...department.pages.map((page) => page.permission),
+    ...(extraDashboardPermissions[department.name] ?? []),
+  ]
+  return {
+    ...department,
+    pages: [
+      {
+        title: "Dashboard",
+        url: `/${segment}/dashboard`,
+        icon: LayoutDashboard,
+        permission: anyOf[0],
+        anyOf,
+      },
+      ...department.pages,
+    ],
+  }
+})

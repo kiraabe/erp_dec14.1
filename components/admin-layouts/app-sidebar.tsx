@@ -51,7 +51,9 @@ export function AppSidebar({
     })
     .map((department) => ({
       ...department,
-      pages: department.pages.filter((page) => hasPermission(permissions, page.permission)),
+      pages: department.pages.filter((page) =>
+        (page.anyOf ?? [page.permission]).some((key) => hasPermission(permissions, key))
+      ),
     }))
     .filter((department) => department.pages.length > 0)
 
